@@ -1,7 +1,8 @@
-import { DOCUMENT, Injectable, computed, inject, signal } from "@angular/core"
+import { isPlatformBrowser } from "@angular/common"
+import { DOCUMENT, Injectable, PLATFORM_ID, computed, inject, signal } from "@angular/core"
 import { Meta, Title } from "@angular/platform-browser"
 import { TranslateService } from "@ngx-translate/core"
-import { EMPTY, Observable, catchError, tap } from "rxjs"
+import { EMPTY, Observable, catchError, tap, throwError } from "rxjs"
 
 import { PreferenceStorage } from "./preference-storage.service"
 
@@ -10,6 +11,7 @@ export type Language = "es" | "en"
 const STORAGE_KEY = "language"
 const DEFAULT_LANGUAGE: Language = "es"
 const SUPPORTED_LANGUAGES: readonly string[] = ["es", "en"]
+const OPEN_GRAPH_LOCALES: Record<Language, string> = { es: "es_PE", en: "en_US" }
 
 const isLanguage = (value: string | null): value is Language =>
   value !== null && SUPPORTED_LANGUAGES.includes(value)
@@ -21,6 +23,7 @@ export class LanguageService {
   private readonly title = inject(Title)
   private readonly meta = inject(Meta)
   private readonly storage = inject(PreferenceStorage)
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID))
   private readonly current = signal<Language>(this.readStoredLanguage())
 
   readonly language = this.current.asReadonly()
@@ -40,18 +43,24 @@ export class LanguageService {
   private use(language: Language): Observable<unknown> {
     return this.translate.use(language).pipe(
       tap(() => this.select(language)),
-      catchError(() => EMPTY)
+      catchError((error: unknown) => (this.isBrowser ? EMPTY : throwError(() => error)))
     )
   }
 
   private select(language: Language): void {
     this.current.set(language)
     this.document.documentElement.lang = language
-    this.title.setTitle(this.translate.instant("meta.title"))
-    this.meta.updateTag({
-      name: "description",
-      content: this.translate.instant("meta.description")
-    })
+    this.updateMetadata(language)
+  }
+
+  private updateMetadata(language: Language): void {
+    const title = this.translate.instant("meta.title")
+    const description = this.translate.instant("meta.description")
+    this.title.setTitle(title)
+    this.meta.updateTag({ name: "description", content: description })
+    this.meta.updateTag({ property: "og:title", content: title })
+    this.meta.updateTag({ property: "og:description", content: description })
+    this.meta.updateTag({ property: "og:locale", content: OPEN_GRAPH_LOCALES[language] })
   }
 
   private readStoredLanguage(): Language {

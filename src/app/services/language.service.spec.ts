@@ -10,6 +10,9 @@ describe("LanguageService", () => {
     return TestBed.inject(LanguageService)
   }
 
+  const openGraph = (property: string): string | null | undefined =>
+    document.head.querySelector(`meta[property="${property}"]`)?.getAttribute("content")
+
   beforeEach(() => localStorage.clear())
 
   it("starts in spanish on the first visit", () => {
@@ -36,6 +39,8 @@ describe("LanguageService", () => {
     expect(localStorage.getItem("language")).toBe("en")
     expect(document.documentElement.lang).toBe("en")
     expect(document.title).toBe("meta.title")
+    expect(openGraph("og:title")).toBe("meta.title")
+    expect(openGraph("og:locale")).toBe("en_US")
   })
 
   it("lets the page start and keeps the language when translations fail", () => {

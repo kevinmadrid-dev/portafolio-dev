@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, effect, inject, output } from "@angular/core"
+import { Component, DestroyRef, ElementRef, afterRenderEffect, inject, output } from "@angular/core"
 
 import { environment } from "../../../environments/environment"
 import { Language, LanguageService } from "../../services/language.service"
@@ -23,7 +23,7 @@ export class TurnstileWidgetComponent {
   private isDestroyed = false
 
   constructor() {
-    effect(() => this.render(this.theme(), this.language()))
+    afterRenderEffect(() => this.render(this.theme(), this.language()))
     inject(DestroyRef).onDestroy(() => {
       this.isDestroyed = true
       this.removeWidget()
