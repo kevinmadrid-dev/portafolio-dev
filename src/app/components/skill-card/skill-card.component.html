@@ -1,8 +1,6 @@
 <div
-  id="skillCard"
-  class="bg-[#411B02]/20 border border-[#f97316] rounded-lg p-3 w-28 h-28 flex flex-col items-center justify-center transition-all duration-300"
+  class="border-accent hover:bg-accent flex h-28 w-28 flex-col items-center justify-center rounded-lg border bg-[#411b02]/20 p-3 transition-all duration-300 hover:scale-105 hover:text-white hover:shadow-[0_0_10px_var(--color-accent)]"
 >
-  <img [src]="icon" alt="{{ label }}" class="w-8 h-8 mb-2" />
-
-  <span class="text-xs font-medium text-center text-white">{{ label }}</span>
+  <img [src]="skill().icon" alt="" class="mb-2 h-8 w-8" />
+  <span class="text-center text-xs font-medium">{{ skill().name }}</span>
 </div>

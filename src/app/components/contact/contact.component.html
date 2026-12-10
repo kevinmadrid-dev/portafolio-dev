@@ -1,229 +1,137 @@
-<div
-  [@fadeLangChange]="language"
-  id="contact"
-  class="contact bg-[#1e1e1e] scroll-mt-12"
->
-  <section class="px-10 pt-8 pb-4">
-    <h2 class="text-3xl sm:text-3xl font-semibold text-center text-[#f97316] mb-10">
-      {{ "contact.titulo" | translate }}
-    </h2>
+<section id="contacto" class="text-muted scroll-mt-12 px-10 pt-8 pb-4">
+  <h2 class="text-accent mb-10 text-center text-3xl font-semibold">
+    {{ "contact.title" | translate }}
+  </h2>
 
-    <form
-      #form="ngForm"
-      (ngSubmit)="onSubmit(form)"
-      class="max-w-3xl mx-auto grid gap-x-6 gap-y-12"
-    >
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div>
-          <input
-            type="text"
-            name="name"
-            #nameField="ngModel"
-            [(ngModel)]="contactForm.name"
-            [placeholder]="'contact.nombre' | translate"
-            maxlength="25"
-            required
-            class="bg-transparent pl-2 border-b outline-none focus:border-[#f97316] transition w-full"
-          />
-
-          @if (nameField.invalid && nameField.touched) {
-            <div class="text-red-500 text-sm mt-1">
-              @if (nameField.errors?.["required"]) {
-                <span>
-                  {{ "contact.errorNombre" | translate }}
-                </span>
-              }
-            </div>
-          }
-        </div>
-
-        <div>
-          <input
-            type="email"
-            name="email"
-            #emailField="ngModel"
-            [(ngModel)]="contactForm.email"
-            [placeholder]="'contact.email' | translate"
-            maxlength="50"
-            required
-            email
-            class="bg-transparent pl-2 border-b outline-none focus:border-[#f97316] transition w-full"
-          />
-
-          @if (emailField.invalid && emailField.touched) {
-            <div class="text-red-500 text-sm mt-1">
-              @if (emailField.errors?.["required"]) {
-                <span>
-                  {{ "contact.errorEmailRequerido" | translate }}
-                </span>
-              }
-
-              @if (emailField.errors?.["email"]) {
-                <span>
-                  {{ "contact.errorEmailFormato" | translate }}
-                </span>
-              }
-            </div>
-          }
-        </div>
-      </div>
-
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    class="mx-auto grid max-w-3xl gap-x-6 gap-y-12"
+    novalidate
+  >
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       <div>
-        <textarea
-          name="message"
-          #messageField="ngModel"
-          [(ngModel)]="contactForm.message"
-          [placeholder]="'contact.mensaje' | translate"
-          rows="1"
-          maxlength="200"
-          required
-          class="bg-transparent pl-2 border-b outline-none focus:border-[#f97316] transition resize-none w-full"
-        ></textarea>
-
-        @if (messageField.invalid && messageField.touched) {
-          <div class="text-red-500 text-sm mt-1 mb-4">
-            @if (messageField.errors?.["required"]) {
-              <span>
-                {{ "contact.errorMensaje" | translate }}
-              </span>
-            }
-          </div>
+        <input
+          type="text"
+          formControlName="name"
+          autocomplete="name"
+          [maxlength]="limits.name"
+          [placeholder]="'contact.namePlaceholder' | translate"
+          [attr.aria-label]="'contact.namePlaceholder' | translate"
+          class="focus:border-accent w-full border-b bg-transparent pl-2 outline-none transition"
+        />
+        @if (hasError("name", "required")) {
+          <p class="mt-1 text-sm text-red-500">
+            {{ "contact.nameRequired" | translate }}
+          </p>
         }
       </div>
 
-      <div class="text-center">
-        <button
-          type="submit"
-          [disabled]="isSubmitting"
-          [class]="
-            isSubmitting
-              ? 'bg-gray-500 text-white px-6 py-2 border border-gray-500 rounded-md mb-8 cursor-not-allowed opacity-70'
-              : 'bg-[#f97316] text-white px-6 py-2 border border-[#f97316] rounded-md mb-8 transition-transform duration-200 ease-in-out hover:bg-transparent hover:text-[#f97316] hover:border-[#f97316] hover:scale-105 hover:cursor-pointer'
-          "
-        >
-          @if (isSubmitting) {
-            <span>{{ "contact.btnEnviando" | translate }}</span>
-          } @else {
-            <span>{{ "contact.btnEnviar" | translate }}</span>
-          }
-        </button>
+      <div>
+        <input
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          [maxlength]="limits.email"
+          [placeholder]="'contact.emailPlaceholder' | translate"
+          [attr.aria-label]="'contact.emailPlaceholder' | translate"
+          class="focus:border-accent w-full border-b bg-transparent pl-2 outline-none transition"
+        />
+        @if (hasError("email", "required")) {
+          <p class="mt-1 text-sm text-red-500">
+            {{ "contact.emailRequired" | translate }}
+          </p>
+        }
+        @if (hasError("email", "email")) {
+          <p class="mt-1 text-sm text-red-500">
+            {{ "contact.emailInvalid" | translate }}
+          </p>
+        }
       </div>
+    </div>
 
-      <!-- Mensajes de éxito/error -->
-      @if (isSent) {
-        <div class="text-green-500 text-center">
-          {{ "contact.textoConfirmacion" | translate }}
-        </div>
-      } @else if (isError) {
-        <div class="text-red-500 text-center">
-          {{ "contact.textoError" | translate }}
-        </div>
+    <div>
+      <textarea
+        formControlName="message"
+        rows="1"
+        [maxlength]="limits.message"
+        [placeholder]="'contact.messagePlaceholder' | translate"
+        [attr.aria-label]="'contact.messagePlaceholder' | translate"
+        class="focus:border-accent w-full resize-none border-b bg-transparent pl-2 outline-none transition"
+      ></textarea>
+      @if (hasError("message", "required")) {
+        <p class="mt-1 mb-4 text-sm text-red-500">
+          {{ "contact.messageRequired" | translate }}
+        </p>
       }
-    </form>
+    </div>
 
-    <!-- Texto de confirmación -->
-    <p class="text-center text-sm mt-4">
-      {{ "contact.mensajeAlerta" | translate }}
-    </p>
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label>
+        Website
+        <input type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
 
-    <!-- Separador -->
-    <div class="theme-separator w-full my-10 h-[1px]"></div>
+    <div>
+      <app-turnstile-widget
+        (tokenChange)="updateToken($event)"
+        (unavailable)="isVerificationUnavailable.set(true)"
+      />
+      @if (isVerificationUnavailable()) {
+        <p class="mt-1 text-center text-sm text-red-500">
+          {{ "contact.verificationUnavailable" | translate }}
+        </p>
+      } @else if (hasError("token", "required")) {
+        <p class="mt-1 text-center text-sm text-red-500">
+          {{ "contact.verificationRequired" | translate }}
+        </p>
+      }
+    </div>
 
-    <!-- Redes sociales -->
     <div class="text-center">
-      <h3 class="text-3xl font-semibold text-[#f97316] mb-4">
-        {{ "contact.redesSociales" | translate }}
-      </h3>
-
-      <div class="text-2xl flex justify-center items-center gap-6 social-icons">
-        <a
-          href="https://www.linkedin.com/in/kevinmadrid-dev/"
-          target="_blank"
-          class="transition-transform duration-200 ease-in-out hover:scale-105"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="25"
-            height="25"
-            viewBox="0 0 16 16"
-          >
-            <path
-              fill="currentColor"
-              d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248c-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586c.173-.431.568-.878 1.232-.878c.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252c-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
-            />
-          </svg>
-        </a>
-
-        <a
-          href="https://github.com/kevinmadrid-dev"
-          target="_blank"
-          class="transition-transform duration-200 ease-in-out hover:scale-105"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="25"
-            height="25"
-            viewBox="0 0 20 20"
-          >
-            <path
-              fill="currentColor"
-              d="M20 10.25q0 3.351-1.908 6.027t-4.928 3.703q-.352.068-.514-.093a.54.54 0 0 1-.163-.4V16.67q0-1.295-.677-1.895a9 9 0 0 0 1.335-.24q.591-.16 1.223-.52a3.7 3.7 0 0 0 1.055-.888q.423-.528.69-1.402t.267-2.008q0-1.616-1.028-2.75q.48-1.214-.105-2.723q-.364-.12-1.054.147a7 7 0 0 0-1.198.587l-.495.32a9 9 0 0 0-2.5-.346a9 9 0 0 0-2.5.347a12 12 0 0 0-.553-.36q-.345-.214-1.088-.514q-.741-.3-1.12-.18q-.572 1.507-.09 2.722q-1.03 1.134-1.03 2.75q0 1.134.268 2.002q.267.867.683 1.401a3.5 3.5 0 0 0 1.048.894q.632.36 1.224.52q.593.162 1.335.241q-.52.48-.638 1.375a2.5 2.5 0 0 1-.586.2a3.6 3.6 0 0 1-.742.067q-.43 0-.853-.287q-.423-.288-.723-.834a2.1 2.1 0 0 0-.631-.694q-.384-.267-.645-.32l-.26-.04q-.273 0-.378.06t-.065.153a.7.7 0 0 0 .117.187a1 1 0 0 0 .17.16l.09.066q.287.135.567.508q.28.374.41.68l.13.307q.17.507.574.821q.404.315.872.4q.468.087.905.094q.436.006.723-.047l.299-.053q0 .507.007 1.188l.006.72q0 .24-.17.4q-.168.162-.52.094q-3.021-1.028-4.928-3.703Q0 13.6 0 10.25q0-2.79 1.341-5.145a10.1 10.1 0 0 1 3.64-3.73A9.6 9.6 0 0 1 10 0a9.6 9.6 0 0 1 5.02 1.375a10.1 10.1 0 0 1 3.639 3.73Q20 7.461 20 10.25"
-            />
-          </svg>
-        </a>
-
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=kjmr107@gmail.com&su=REUNIÓN&body=Hola%20Kevin,%0A%0AMe%20encantó%20tu%20portafolio%20y%20me%20gustaría%20hablar%20contigo.%0A%0A¡Saludos!"
-          target="_blank"
-          class="transition-transform duration-200 ease-in-out hover:scale-105"
-          rel="noopener noreferrer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="25"
-            height="25"
-            viewBox="0 0 24 24"
-          >
-            <path
-              fill="currentColor"
-              d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64L12 9.548l6.545-4.91l1.528-1.145C21.69 2.28 24 3.434 24 5.457"
-            />
-          </svg>
-        </a>
-
-        <a
-          href="https://wa.me/+51955103201?text=Hola,%20Kevin.%0A%0AMe%20encant%C3%B3%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20platicar%20contigo%20sobre%20esta%20propuesta%20que%20tengo%20en%20mente"
-          target="_blank"
-          class="transition-transform duration-200 ease-in-out hover:scale-105"
-          rel="noopener noreferrer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="25"
-            height="25"
-            viewBox="0 0 32 32"
-          >
-            <path
-              fill="currentColor"
-              d="M23.328 19.177c-.401-.203-2.354-1.156-2.719-1.292c-.365-.13-.63-.198-.896.203c-.26.391-1.026 1.286-1.26 1.547s-.464.281-.859.104c-.401-.203-1.682-.62-3.203-1.984c-1.188-1.057-1.979-2.359-2.214-2.76c-.234-.396-.026-.62.172-.818c.182-.182.401-.458.604-.698c.193-.24.255-.401.396-.661c.13-.281.063-.5-.036-.698s-.896-2.161-1.229-2.943c-.318-.776-.651-.677-.896-.677c-.229-.021-.495-.021-.76-.021s-.698.099-1.063.479c-.365.401-1.396 1.359-1.396 3.297c0 1.943 1.427 3.823 1.625 4.104c.203.26 2.807 4.26 6.802 5.979c.953.401 1.693.641 2.271.839c.953.302 1.823.26 2.51.161c.76-.125 2.354-.964 2.688-1.901c.339-.943.339-1.724.24-1.901c-.099-.182-.359-.281-.76-.458zM16.083 29h-.021c-2.365 0-4.703-.641-6.745-1.839l-.479-.286l-5 1.302l1.344-4.865l-.323-.5a13.17 13.17 0 0 1-2.021-7.01c0-7.26 5.943-13.182 13.255-13.182c3.542 0 6.865 1.38 9.365 3.88a13.06 13.06 0 0 1 3.88 9.323C29.328 23.078 23.39 29 16.088 29zM27.359 4.599C24.317 1.661 20.317 0 16.062 0C7.286 0 .14 7.115.135 15.859c0 2.792.729 5.516 2.125 7.927L0 32l8.448-2.203a16.1 16.1 0 0 0 7.615 1.932h.005c8.781 0 15.927-7.115 15.932-15.865c0-4.234-1.651-8.219-4.661-11.214z"
-            />
-          </svg>
-        </a>
-      </div>
+      <button
+        type="submit"
+        [disabled]="status() === 'sending'"
+        class="bg-accent border-accent hover:text-accent mb-8 cursor-pointer rounded-md border px-6 py-2 text-white transition-transform duration-200 ease-in-out hover:scale-105 hover:bg-transparent disabled:cursor-not-allowed disabled:border-gray-500 disabled:bg-gray-500 disabled:text-white disabled:opacity-70 disabled:hover:scale-100"
+      >
+        {{
+          (status() === "sending" ? "contact.sending" : "contact.send") | translate
+        }}
+      </button>
     </div>
 
-    <!-- Separador -->
-    <div class="theme-separator w-full my-10 h-[1px]"></div>
-
-    <!-- Footer -->
-    <div class="footer text-center mt-10">
-      <p class="text-xl font-medium p-2">
-        {{ "contact.mensajeFooter" | translate }}
-      </p>
-
-      <p class="text-start text-sm p-2">
-        © {{ currentYear }} Kevin Madrid. All Rights Reserved.
-      </p>
+    <div aria-live="polite" class="text-center">
+      @switch (status()) {
+        @case ("sent") {
+          <p class="text-green-500">{{ "contact.sent" | translate }}</p>
+        }
+        @case ("failed") {
+          <p class="text-red-500">{{ "contact.failed" | translate }}</p>
+        }
+      }
     </div>
-  </section>
-</div>
+  </form>
+
+  <p class="mt-4 text-center text-sm">{{ "contact.reassurance" | translate }}</p>
+
+  <div class="dashed-separator my-10 h-px w-full"></div>
+
+  <div class="text-content text-center">
+    <h3 class="text-accent mb-4 text-3xl font-semibold">
+      {{ "contact.socialTitle" | translate }}
+    </h3>
+    <div class="flex items-center justify-center gap-6 text-2xl">
+      <app-social-links />
+    </div>
+  </div>
+
+  <div class="dashed-separator my-10 h-px w-full"></div>
+
+  <footer class="text-content mt-10 text-center">
+    <p class="p-2 text-xl font-medium">{{ "contact.thanks" | translate }}</p>
+    <p class="p-2 text-start text-sm">
+      {{ "contact.rights" | translate: { year: currentYear } }}
+    </p>
+  </footer>
+</section>

@@ -1,59 +1,84 @@
 {
-  "navbar": {
-    "inicio": "Inicio",
-    "sobreMi": "Sobre Mí",
-    "proyectos": "Proyectos",
-    "contacto": "Contacto",
-    "saludo": "Hola, mi",
-    "textBody1": "nombre es",
-    "textBody2": "Soy Desarrollador FullStack.",
-    "BtnContacto": "Contacto",
-    "BtnDescargarCV": "Descargar CV"
+  "meta": {
+    "title": "Kevin Madrid | Desarrollador Fullstack",
+    "description": "Portafolio de Kevin Madrid, desarrollador fullstack: perfil, habilidades, proyectos y contacto."
   },
-
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "toggleMenu": "Abrir o cerrar el menú",
+    "toggleLanguage": "Cambiar idioma",
+    "toggleTheme": "Cambiar tema"
+  },
+  "hero": {
+    "greeting": "Hola, mi",
+    "namePrefix": "nombre es",
+    "role": "Soy Desarrollador FullStack.",
+    "contactButton": "Contacto",
+    "downloadCurriculum": "Descargar CV",
+    "profileAlt": "Foto de Kevin Madrid"
+  },
   "about": {
-    "sobre_mi": "Sobre mí",
-    "text1": "Desarrollador Fullstack apasionado por construir",
-    "text2": "soluciones eficientes, limpias y bien pensadas.",
-    "text3": "Desde la lógica del backend hasta la experiencia del usuario, aplico",
-    "text4": "buenas prácticas y clean code",
-    "text5": "para diseñar interfaces usables y",
-    "text6": "sistemas robustos",
-    "text7": "que optimizan procesos críticos de negocio.",
-    "habilidades": "Habilidades"
+    "title": "Sobre mí",
+    "intro": "Desarrollador Fullstack apasionado por construir",
+    "introHighlight": "soluciones eficientes, limpias y bien pensadas.",
+    "practices": "Desde la lógica del backend hasta la experiencia del usuario, aplico",
+    "practicesHighlight": "buenas prácticas y clean code",
+    "interfaces": "para diseñar interfaces usables y",
+    "systemsHighlight": "sistemas robustos",
+    "closing": "que optimizan procesos críticos de negocio.",
+    "skillsTitle": "Habilidades"
   },
-
-  "project": {
-    "proyectos": "Proyectos",
-    "title1": "Encriptador de Texto",
-    "description1": "Aplicación web para encriptar y desencriptar texto. Desarrollada como parte del Challenge de ONE + Alura.",
-    "title2": "GeoExplorer",
-    "description2": "Reto técnico, permite explorar información sobre continentes y países del mundo mediante el uso de APIs.",
-    "title3": "Doguito PetShop",
-    "description3": "Aplicación web SPA con React para la gestión clínica veterinaria y publicación de noticias sobre mascotas",
-    "title4": "Cash Flow",
-    "description4": "Vuejs App para el control de ingresos y gastos personales, registrar movimientos, visualizar resúmenes y estadísticas interactivas.",
-    "title5": "Gifs App",
-    "description5": "Angular App para buscar y mostrar gifs y videos mediante la API de GIPHY.",
-    "title6": "Proyecto 06",
-    "description6": "*Proyectos agregados próximamente"
+  "projects": {
+    "title": "Proyectos",
+    "demo": "Demo",
+    "items": {
+      "textEncryptor": {
+        "title": "Encriptador de Texto",
+        "description": "Aplicación web para encriptar y desencriptar texto. Desarrollada como parte del Challenge de ONE + Alura."
+      },
+      "geoExplorer": {
+        "title": "GeoExplorer",
+        "description": "Reto técnico, permite explorar información sobre continentes y países del mundo mediante el uso de APIs."
+      },
+      "doguitoPetshop": {
+        "title": "Doguito PetShop",
+        "description": "Aplicación web SPA con React para la gestión clínica veterinaria y publicación de noticias sobre mascotas"
+      },
+      "cashFlow": {
+        "title": "Cash Flow",
+        "description": "Vuejs App para el control de ingresos y gastos personales, registrar movimientos, visualizar resúmenes y estadísticas interactivas."
+      },
+      "gifsApp": {
+        "title": "Gifs App",
+        "description": "Angular App para buscar y mostrar gifs y videos mediante la API de GIPHY."
+      },
+      "comingSoon": {
+        "title": "Proyecto 06",
+        "description": "*Proyectos agregados próximamente"
+      }
+    }
   },
-
   "contact": {
-    "titulo": "¿Te interesa trabajar conmigo?",
-    "nombre": "Nombres y apellidos",
-    "email": "Correo electrónico",
-    "mensaje": "Mensaje",
-    "mensajeAlerta": "No te preocupes, me pondré en contacto contigo lo más pronto posible.",
-    "btnEnviar": "Enviar",
-    "btnEnviando": "Enviando...",
-    "textoConfirmacion": "Mensaje enviado con éxito 🎉",
-    "textoError": "Hubo un error al enviar el mensaje 😢",
-    "errorNombre": "El nombre es requerido",
-    "errorEmailRequerido": "El correo electrónico es requerido",
-    "errorEmailFormato": "Por favor, ingresa un correo válido (ej: usuario@dominio.com)",
-    "errorMensaje": "El mensaje es requerido",
-    "redesSociales": "Mis redes sociales",
-    "mensajeFooter": "¡Gracias por visitar mi portafolio!"
+    "title": "¿Te interesa trabajar conmigo?",
+    "namePlaceholder": "Nombres y apellidos",
+    "emailPlaceholder": "Correo electrónico",
+    "messagePlaceholder": "Mensaje",
+    "reassurance": "No te preocupes, me pondré en contacto contigo lo más pronto posible.",
+    "send": "Enviar",
+    "sending": "Enviando...",
+    "sent": "Mensaje enviado con éxito 🎉",
+    "failed": "Hubo un error al enviar el mensaje 😢",
+    "nameRequired": "El nombre es requerido",
+    "emailRequired": "El correo electrónico es requerido",
+    "emailInvalid": "Por favor, ingresa un correo válido (ej: usuario@dominio.com)",
+    "messageRequired": "El mensaje es requerido",
+    "verificationRequired": "Completa la verificación para enviar el mensaje",
+    "verificationUnavailable": "No se pudo cargar la verificación. Recarga la página o escríbeme por mis redes sociales.",
+    "socialTitle": "Mis redes sociales",
+    "thanks": "¡Gracias por visitar mi portafolio!",
+    "rights": "© {{year}} Kevin Madrid. Todos los derechos reservados."
   }
 }

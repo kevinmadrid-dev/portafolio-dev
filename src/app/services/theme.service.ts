@@ -1,26 +1,46 @@
-import { Injectable } from "@angular/core"
+import { DOCUMENT, Injectable, inject, signal } from "@angular/core"
+
+import { PreferenceStorage } from "./preference-storage.service"
+
+export type Theme = "dark" | "light"
+
+const STORAGE_KEY = "theme"
+const DARK_THEME_CLASS = "dark-theme"
+
+const isTheme = (value: string | null): value is Theme =>
+  value === "dark" || value === "light"
 
 @Injectable({ providedIn: "root" })
 export class ThemeService {
-  private readonly darkClass = "dark-theme"
+  private readonly document = inject(DOCUMENT)
+  private readonly storage = inject(PreferenceStorage)
+  private readonly current = signal<Theme>(this.resolveInitialTheme())
 
-  initTheme(): "dark" | "light" {
-    const saved = localStorage.getItem("theme") as "dark" | "light" | null
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    const theme = saved ?? (prefersDark ? "dark" : "light")
-    this.applyTheme(theme)
-    return theme
+  readonly theme = this.current.asReadonly()
+
+  init(): void {
+    this.apply(this.current())
   }
 
-  toggleTheme(current: "dark" | "light"): "dark" | "light" {
-    const newTheme = current === "dark" ? "light" : "dark"
-    this.applyTheme(newTheme)
-    return newTheme
+  toggle(): void {
+    const next: Theme = this.current() === "dark" ? "light" : "dark"
+    this.current.set(next)
+    this.storage.write(STORAGE_KEY, next)
+    this.apply(next)
   }
 
-  private applyTheme(theme: "dark" | "light") {
-    const root = document.documentElement
-    root.classList.toggle(this.darkClass, theme === "dark")
-    localStorage.setItem("theme", theme)
+  private apply(theme: Theme): void {
+    this.document.documentElement.classList.toggle(DARK_THEME_CLASS, theme === "dark")
+  }
+
+  private resolveInitialTheme(): Theme {
+    const stored = this.storage.read(STORAGE_KEY)
+    if (isTheme(stored)) {
+      return stored
+    }
+    const prefersDark = this.document.defaultView?.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches
+    return prefersDark ? "dark" : "light"
   }
 }

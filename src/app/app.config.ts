@@ -1,32 +1,25 @@
-import { ApplicationConfig } from "@angular/core"
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners
+} from "@angular/core"
 import { provideHttpClient } from "@angular/common/http"
-import { provideRouter } from "@angular/router"
-import { routes } from "./app.routes"
+import { provideTranslateService } from "@ngx-translate/core"
+import { provideTranslateHttpLoader } from "@ngx-translate/http-loader"
 
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core"
-import { HttpClient } from "@angular/common/http"
-import { TranslateHttpLoader } from "@ngx-translate/http-loader"
-import { importProvidersFrom } from "@angular/core"
-import { provideAnimations } from "@angular/platform-browser/animations"
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, "./assets/i18n/", ".json")
-}
+import { LanguageService } from "./services/language.service"
+import { ThemeService } from "./services/theme.service"
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
-    provideRouter(routes),
-    importProvidersFrom(
-      TranslateModule.forRoot({
-        fallbackLang: "es",
-        loader: {
-          provide: TranslateLoader,
-          useFactory: HttpLoaderFactory,
-          deps: [HttpClient]
-        }
-      })
-    ),
-    provideAnimations()
+    provideTranslateService({
+      fallbackLang: "es",
+      loader: provideTranslateHttpLoader({ prefix: "./assets/i18n/", suffix: ".json" })
+    }),
+    provideAppInitializer(() => inject(ThemeService).init()),
+    provideAppInitializer(() => inject(LanguageService).init())
   ]
 }

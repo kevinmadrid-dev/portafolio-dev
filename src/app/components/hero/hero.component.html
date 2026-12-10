@@ -1,0 +1,71 @@
+<section
+  id="inicio"
+  class="flex h-full scroll-mt-10 flex-row items-center justify-between px-18 py-8 xl:px-24"
+>
+  <div class="flex h-full w-full flex-col justify-center">
+    <p class="my-2 text-5xl font-medium lg:text-6xl">
+      {{ "hero.greeting" | translate }}
+    </p>
+
+    <h1 class="my-2 text-5xl font-medium lg:text-6xl">
+      <span>{{ "hero.namePrefix" | translate }} </span>
+      <span class="text-accent text-5xl font-semibold lg:text-6xl">Kevin.</span>
+    </h1>
+
+    <h2 class="my-2 text-2xl font-medium">
+      {{ "hero.role" | translate }}
+    </h2>
+
+    <div class="mt-6 flex gap-4">
+      <a
+        href="#contacto"
+        class="bg-accent hover:text-accent hover:border-accent rounded-lg border border-transparent px-4 py-2 text-white transition-all duration-200 hover:bg-transparent"
+      >
+        {{ "hero.contactButton" | translate }}
+      </a>
+
+      <a
+        [href]="curriculumPath"
+        download
+        class="border-accent text-accent hover:bg-accent flex items-center justify-center rounded-lg border px-4 py-2 transition hover:text-white"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="mx-1"
+          aria-hidden="true"
+        >
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2M7 11l5 5l5 -5M12 4l0 12" />
+        </svg>
+        <span class="mx-1">{{ "hero.downloadCurriculum" | translate }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="relative hidden h-full flex-row items-center justify-end sm:flex">
+    <div class="hidden h-full w-full items-center justify-center lg:flex">
+      <img
+        src="assets/pp.png"
+        width="1280"
+        height="1280"
+        [alt]="'hero.profileAlt' | translate"
+      />
+    </div>
+
+    <div
+      class="absolute flex h-full w-full flex-col items-end justify-end gap-6 py-[10%]"
+    >
+      <div class="relative mx-3 flex justify-end">
+        <div class="bg-accent h-24 w-px"></div>
+      </div>
+      <app-social-links />
+    </div>
+  </div>
+</section>

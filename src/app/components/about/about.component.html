@@ -1,63 +1,36 @@
-<div [@fadeLangChange]="language" id="about" class="about bg-[#1e1e1e] scroll-mt-12">
-  <section class="p-10">
-    <h2 class="text-3xl font-semibold text-[#f97316] mb-4">
-      {{ "about.sobre_mi" | translate }}
-    </h2>
+<section id="sobre-mi" class="scroll-mt-12 p-10">
+  <h2 class="text-accent mb-4 text-3xl font-semibold">
+    {{ "about.title" | translate }}
+  </h2>
 
-    <p class="w-full text-base text-justify leading-relaxed">
-      {{ "about.text1" | translate }}
-      <span class="text-[#f97316] font-medium">
-        {{ "about.text2" | translate }}
-      </span>
+  <p class="w-full text-justify text-base leading-relaxed">
+    {{ "about.intro" | translate }}
+    <span class="text-accent font-medium">{{
+      "about.introHighlight" | translate
+    }}</span>
+    <br />
+    {{ "about.practices" | translate }}
+    <span class="text-accent font-medium">
+      {{ "about.practicesHighlight" | translate }}
+    </span>
+    {{ "about.interfaces" | translate }}
+    <span class="text-accent font-medium">{{
+      "about.systemsHighlight" | translate
+    }}</span>
+    {{ "about.closing" | translate }}
+  </p>
 
-      <br />
-      {{ "about.text3" | translate }}
-      <span class="text-[#f97316] font-medium">{{ "about.text4" | translate }}</span>
-      {{ "about.text5" | translate }}
-      <span class="text-[#f97316] font-medium">{{ "about.text6" | translate }}</span>
-      {{ "about.text7" | translate }}
-    </p>
+  <h3 class="text-accent mt-16 mb-8 text-center text-3xl font-semibold">
+    {{ "about.skillsTitle" | translate }}
+  </h3>
 
-    <h3 class="text-3xl font-semibold text-[#f97316] text-center mt-16 mb-8">
-      {{ "about.habilidades" | translate }}
-    </h3>
-
-    <div class="flex flex-col gap-6 items-center">
-      <!-- Fila 1 (4 íconos) -->
+  <div class="flex flex-col items-center gap-6">
+    @for (row of skillRows; track $index) {
       <div class="flex flex-wrap justify-center gap-4">
-        @for (tech of skills.slice(0, 4); track tech.name) {
-          <ng-container>
-            <skill-card [icon]="tech.icon" [label]="tech.name" />
-          </ng-container>
+        @for (skill of row; track skill.name) {
+          <app-skill-card [skill]="skill" />
         }
       </div>
-
-      <!-- Fila 2 (5 íconos) -->
-      <div class="flex flex-wrap justify-center gap-4">
-        @for (tech of skills.slice(4, 9); track tech.name) {
-          <ng-container>
-            <skill-card [icon]="tech.icon" [label]="tech.name" />
-          </ng-container>
-        }
-      </div>
-
-      <!-- Fila 3 (4 íconos) -->
-      <div class="flex flex-wrap justify-center gap-4">
-        @for (tech of skills.slice(9, 13); track tech.name) {
-          <ng-container>
-            <skill-card [icon]="tech.icon" [label]="tech.name" />
-          </ng-container>
-        }
-      </div>
-
-      <!-- Fila 4 (6 íconos) -->
-      <div class="flex flex-wrap justify-center gap-4">
-        @for (tech of skills.slice(13, 19); track tech.name) {
-          <ng-container>
-            <skill-card [icon]="tech.icon" [label]="tech.name" />
-          </ng-container>
-        }
-      </div>
-    </div>
-  </section>
-</div>
+    }
+  </div>
+</section>

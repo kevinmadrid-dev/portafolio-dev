@@ -1,59 +1,84 @@
 {
-  "navbar": {
-    "inicio": "Home",
-    "sobreMi": "About Me",
-    "proyectos": "Projects",
-    "contacto": "Contact",
-    "saludo": "Hi, my",
-    "textBody1": "name is",
-    "textBody2": "I'm a FullStack Developer.",
-    "BtnContacto": "Contact",
-    "BtnDescargarCV": "Download CV"
+  "meta": {
+    "title": "Kevin Madrid | Fullstack Developer",
+    "description": "Portfolio of Kevin Madrid, fullstack developer: profile, skills, projects and contact."
   },
-
+  "nav": {
+    "home": "Home",
+    "about": "About Me",
+    "projects": "Projects",
+    "contact": "Contact",
+    "toggleMenu": "Open or close the menu",
+    "toggleLanguage": "Change language",
+    "toggleTheme": "Change theme"
+  },
+  "hero": {
+    "greeting": "Hi, my",
+    "namePrefix": "name is",
+    "role": "I'm a FullStack Developer.",
+    "contactButton": "Contact",
+    "downloadCurriculum": "Download CV",
+    "profileAlt": "Photo of Kevin Madrid"
+  },
   "about": {
-    "sobre_mi": "About Me",
-    "text1": "Fullstack Developer passionate about building",
-    "text2": "efficient, clean, and well-thought-out solutions.",
-    "text3": "From backend logic to user experience, I apply",
-    "text4": "best practices and clean code",
-    "text5": "to design usable interfaces and",
-    "text6": "robust systems",
-    "text7": "that optimize critical business processes.",
-    "habilidades": "Skills"
+    "title": "About Me",
+    "intro": "Fullstack Developer passionate about building",
+    "introHighlight": "efficient, clean, and well-thought-out solutions.",
+    "practices": "From backend logic to user experience, I apply",
+    "practicesHighlight": "best practices and clean code",
+    "interfaces": "to design usable interfaces and",
+    "systemsHighlight": "robust systems",
+    "closing": "that optimize critical business processes.",
+    "skillsTitle": "Skills"
   },
-
-  "project": {
-    "proyectos": "Projects",
-    "title1": "Text Encryptor",
-    "description1": "Web application for encrypting and decrypting text. Developed as part of the ONE + Alura Challenge.",
-    "title2": "GeoExplorer",
-    "description2": "Technical challenge that allows exploration of information about continents and countries around the world using APIs.",
-    "title3": "Doguito PetShop",
-    "description3": "Web SPA application with React for veterinary clinical management and publication of pet news.",
-    "title4": "Cash Flow",
-    "description4": "Vuejs App for personal income and expense control, record transactions, view summaries, and interactive statistics.",
-    "title5": "Gifs App",
-    "description5": "Angular App for searching and displaying gifs and videos using the GIPHY API.",
-    "title6": "Project 06",
-    "description6": "*Projects coming soon"
+  "projects": {
+    "title": "Projects",
+    "demo": "Demo",
+    "items": {
+      "textEncryptor": {
+        "title": "Text Encryptor",
+        "description": "Web application for encrypting and decrypting text. Developed as part of the ONE + Alura Challenge."
+      },
+      "geoExplorer": {
+        "title": "GeoExplorer",
+        "description": "Technical challenge that allows exploration of information about continents and countries around the world using APIs."
+      },
+      "doguitoPetshop": {
+        "title": "Doguito PetShop",
+        "description": "Web SPA application with React for veterinary clinical management and publication of pet news."
+      },
+      "cashFlow": {
+        "title": "Cash Flow",
+        "description": "Vuejs App for personal income and expense control, record transactions, view summaries, and interactive statistics."
+      },
+      "gifsApp": {
+        "title": "Gifs App",
+        "description": "Angular App for searching and displaying gifs and videos using the GIPHY API."
+      },
+      "comingSoon": {
+        "title": "Project 06",
+        "description": "*Projects coming soon"
+      }
+    }
   },
-
   "contact": {
-    "titulo": "Do you want to work with me?",
-    "nombre": "Full Name",
-    "email": "Email",
-    "mensaje": "Message",
-    "mensajeAlerta": "Don't worry, I will contact you as soon as possible.",
-    "btnEnviar": "Send Message",
-    "btnEnviando": "Sending...",
-    "textoConfirmacion": "Message sent successfully 🎉",
-    "textoError": "There was an error sending the message 😢",
-    "errorNombre": "Name is required",
-    "errorEmailRequerido": "Email is required",
-    "errorEmailFormato": "Please enter a valid email (e.g: user@domain.com)",
-    "errorMensaje": "Message is required",
-    "redesSociales": "My social networks",
-    "mensajeFooter": "Thank you for visiting my portfolio!"
+    "title": "Do you want to work with me?",
+    "namePlaceholder": "Full Name",
+    "emailPlaceholder": "Email",
+    "messagePlaceholder": "Message",
+    "reassurance": "Don't worry, I will contact you as soon as possible.",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "sent": "Message sent successfully 🎉",
+    "failed": "There was an error sending the message 😢",
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Please enter a valid email (e.g: user@domain.com)",
+    "messageRequired": "Message is required",
+    "verificationRequired": "Complete the verification to send your message",
+    "verificationUnavailable": "The verification could not load. Reload the page or reach me through my social networks.",
+    "socialTitle": "My social networks",
+    "thanks": "Thank you for visiting my portfolio!",
+    "rights": "© {{year}} Kevin Madrid. All rights reserved."
   }
 }

@@ -1,100 +1,77 @@
-import { CommonModule } from "@angular/common"
-import { Component, Input } from "@angular/core"
-import { FormsModule, NgForm } from "@angular/forms"
+import { Component, DestroyRef, inject, signal, viewChild } from "@angular/core"
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from "@angular/forms"
+import { TranslatePipe } from "@ngx-translate/core"
 
-import { TranslateModule, TranslateService } from "@ngx-translate/core"
-import { trigger, transition, style, animate } from "@angular/animations"
-import emailjs from "@emailjs/browser"
+import { CONTACT_LIMITS } from "../../../../shared/contact"
+import { ContactService } from "../../services/contact.service"
+import { SocialLinksComponent } from "../social-links/social-links.component"
+import { TurnstileWidgetComponent } from "../turnstile-widget/turnstile-widget.component"
+import { emailAddress, notBlank } from "./contact-validators"
+
+type SubmitStatus = "idle" | "sending" | "sent" | "failed"
+type ContactField = "name" | "email" | "message" | "token"
+
+const RESULT_VISIBLE_MS = 3000
 
 @Component({
   selector: "app-contact",
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, TurnstileWidgetComponent],
   templateUrl: "./contact.component.html",
-  styleUrl: "./contact.component.css",
-  animations: [
-    trigger("fadeLangChange", [
-      transition("es <=> en", [
-        style({ opacity: 0 }),
-        animate("300ms ease-in", style({ opacity: 1 }))
-      ])
-    ])
-  ]
+  styleUrl: "./contact.component.css"
 })
 export class ContactComponent {
-  @Input() language!: "es" | "en"
+  private readonly contactService = inject(ContactService)
+  private readonly turnstile = viewChild.required(TurnstileWidgetComponent)
+  private resultTimer?: ReturnType<typeof setTimeout>
 
-  contactForm = {
-    name: "",
-    email: "",
-    message: ""
+  protected readonly limits = CONTACT_LIMITS
+  protected readonly currentYear = new Date().getFullYear()
+  protected readonly status = signal<SubmitStatus>("idle")
+  protected readonly isVerificationUnavailable = signal(false)
+  protected readonly form = inject(NonNullableFormBuilder).group({
+    name: ["", [notBlank, Validators.maxLength(CONTACT_LIMITS.name)]],
+    email: ["", [notBlank, emailAddress, Validators.maxLength(CONTACT_LIMITS.email)]],
+    message: ["", [notBlank, Validators.maxLength(CONTACT_LIMITS.message)]],
+    website: [""],
+    token: ["", Validators.required]
+  })
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.resultTimer))
   }
 
-  constructor(private translate: TranslateService) {}
-
-  ngOnChanges() {
-    this.translate.use(this.language).subscribe()
+  protected hasError(field: ContactField, error: string): boolean {
+    const control = this.form.controls[field]
+    return control.touched && control.hasError(error)
   }
 
-  currentYear = new Date().getFullYear()
-  isSent = false
-  isError = false
-  isSubmitting = false
+  protected updateToken(token: string | null): void {
+    this.form.controls.token.setValue(token ?? "")
+  }
 
-  onSubmit(form: NgForm): void {
-    if (form.invalid || this.isSubmitting) {
-      this.isError = true
-      setTimeout(() => {
-        this.isError = false
-      }, 3000)
+  protected async submit(): Promise<void> {
+    if (this.status() === "sending") {
+      return
+    }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched()
       return
     }
 
-    // Activar estado de envío
-    this.isSubmitting = true
-    this.isError = false
-    this.isSent = false
-
-    const { name, email, message } = this.contactForm
-
-    const ahora = new Date()
-    const templateParams = {
-      name,
-      email,
-      message,
-      date: ahora.toLocaleDateString("es-PE"),
-      time: ahora.toLocaleTimeString("es-PE")
+    clearTimeout(this.resultTimer)
+    this.status.set("sending")
+    try {
+      await this.contactService.send(this.form.getRawValue())
+      this.form.reset()
+      this.showResult("sent")
+    } catch {
+      this.showResult("failed")
     }
+    this.turnstile().reset()
+  }
 
-    emailjs
-      .send(
-        "service_pb5a34u",
-        "template_znoiqdd",
-        templateParams,
-        "aT7zK2eK_LuJRCg5X"
-      )
-      .then(() => {
-        this.isSent = true
-        this.isError = false
-        this.isSubmitting = false
-
-        // Limpiar formulario inmediatamente
-        this.contactForm = { name: "", email: "", message: "" }
-        form.reset()
-
-        // Ocultar mensaje de éxito después de 3 segundos
-        setTimeout(() => {
-          this.isSent = false
-        }, 3000)
-      })
-      .catch((error) => {
-        console.error("Error al enviar el correo:", error)
-        this.isError = true
-        this.isSubmitting = false
-
-        // Ocultar mensaje de error después de 3 segundos
-        setTimeout(() => {
-          this.isError = false
-        }, 3000)
-      })
+  private showResult(result: "sent" | "failed"): void {
+    this.status.set(result)
+    this.resultTimer = setTimeout(() => this.status.set("idle"), RESULT_VISIBLE_MS)
   }
 }

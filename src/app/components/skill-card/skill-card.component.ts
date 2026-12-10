@@ -1,13 +1,11 @@
-import { CommonModule } from "@angular/common"
-import { Component, Input } from "@angular/core"
+import { Component, input } from "@angular/core"
+
+import { Skill } from "../../data/skills"
 
 @Component({
-  selector: "skill-card",
-  imports: [CommonModule],
-  templateUrl: "./skill-card.component.html",
-  styleUrls: ["./skill-card.component.css"]
+  selector: "app-skill-card",
+  templateUrl: "./skill-card.component.html"
 })
 export class SkillCardComponent {
-  @Input() icon!: string
-  @Input() label!: string
+  readonly skill = input.required<Skill>()
 }

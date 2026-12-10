@@ -1,41 +1,18 @@
-import { Component, Input, SimpleChanges } from "@angular/core"
-import { CommonModule } from "@angular/common"
+import { Component, computed, input } from "@angular/core"
+import { TranslatePipe } from "@ngx-translate/core"
 
-import { TranslateModule, TranslateService } from "@ngx-translate/core"
-import { trigger, transition, style, animate } from "@angular/animations"
+import { Project } from "../../data/projects"
 
 @Component({
-  selector: "project-card",
-  imports: [CommonModule, TranslateModule],
-  templateUrl: "./project-card.component.html",
-  styleUrl: "./project-card.component.css",
-  animations: [
-    trigger("fadeLangChange", [
-      transition("es => en", [
-        style({ opacity: 0 }),
-        animate("300ms ease-in", style({ opacity: 1 }))
-      ]),
-      transition("en => es", [
-        style({ opacity: 0 }),
-        animate("300ms ease-in", style({ opacity: 1 }))
-      ])
-    ])
-  ]
+  selector: "app-project-card",
+  imports: [TranslatePipe],
+  templateUrl: "./project-card.component.html"
 })
 export class ProjectCardComponent {
-  @Input() language!: "es" | "en"
+  readonly project = input.required<Project>()
 
-  constructor(private translate: TranslateService) {}
-
-  ngOnChanges() {
-    if (this.language) {
-      this.translate.use(this.language).subscribe()
-    }
-  }
-
-  @Input() title!: string
-  @Input() description!: string
-  @Input() github!: string
-  @Input() demo!: string
-  @Input() image!: string
+  protected readonly titleKey = computed(() => `projects.items.${this.project().id}.title`)
+  protected readonly descriptionKey = computed(
+    () => `projects.items.${this.project().id}.description`
+  )
 }

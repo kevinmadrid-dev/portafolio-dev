@@ -1,0 +1,19 @@
+@for (link of links; track link.label) {
+  <a
+    [href]="link.href"
+    target="_blank"
+    rel="noopener noreferrer"
+    [attr.aria-label]="link.label"
+    class="transition-transform duration-200 ease-in-out hover:scale-105"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="25"
+      height="25"
+      [attr.viewBox]="link.viewBox"
+      aria-hidden="true"
+    >
+      <path fill="currentColor" [attr.d]="link.iconPath" />
+    </svg>
+  </a>
+}
