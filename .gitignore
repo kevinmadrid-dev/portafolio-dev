@@ -40,3 +40,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Obsidian
+.obsidian/workspace*.json
+
+# Local secrets
+.env
+
+# Claude Code local settings
+.claude/settings.local.json

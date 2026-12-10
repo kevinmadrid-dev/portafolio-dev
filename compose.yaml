@@ -1,0 +1,34 @@
+x-node: &node
+  image: node:26-alpine
+  working_dir: /app
+  volumes:
+    - .:/app
+  environment:
+    NG_CLI_ANALYTICS: "false"
+
+services:
+  install:
+    <<: *node
+    command: npm install --no-audit --no-fund
+
+  api:
+    <<: *node
+    environment:
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    command: npx tsx watch server/dev-server.ts
+    depends_on:
+      install:
+        condition: service_completed_successfully
+
+  web:
+    <<: *node
+    ports:
+      - "4200:4200"
+    command: npm start
+    depends_on:
+      install:
+        condition: service_completed_successfully
+      api:
+        condition: service_started
