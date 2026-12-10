@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from "@angular/core"
 import { TestBed } from "@angular/core/testing"
 
 import { stubMatchMedia } from "../../testing/stub-match-media"
@@ -9,7 +10,7 @@ describe("ThemeService", () => {
 
   beforeEach(() => {
     localStorage.clear()
-    document.documentElement.classList.remove("dark-theme")
+    document.documentElement.classList.remove("dark-theme", "light-theme")
   })
 
   it("follows the system preference when nothing is stored", () => {
@@ -31,6 +32,16 @@ describe("ThemeService", () => {
 
     expect(service.theme()).toBe("light")
     expect(isDarkApplied()).toBe(false)
+    expect(document.documentElement.classList.contains("light-theme")).toBe(true)
+  })
+
+  it("leaves the theme to the system preference while prerendering", () => {
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: "server" }] })
+    const service = TestBed.inject(ThemeService)
+
+    service.init()
+
+    expect(document.documentElement.className).toBe("")
   })
 
   it("toggles and remembers the theme", () => {

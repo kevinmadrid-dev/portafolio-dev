@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "@fontsource/poppins/latin.css";
 
+@custom-variant dark {
+  &:where(.dark-theme, .dark-theme *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light-theme), :root:not(.light-theme) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --font-sans: "Poppins", sans-serif;
   --color-accent: #f97316;
@@ -13,15 +24,29 @@
 }
 
 :root {
-  --surface: #d4d4d8;
-  --content: #1e1e1e;
-  --muted: #71717a;
+  --light-surface: #d4d4d8;
+  --light-content: #1e1e1e;
+  --light-muted: #71717a;
+  --dark-surface: #1e1e1e;
+  --dark-content: #ffffff;
+  --dark-muted: #9e9e9e;
+  --surface: var(--light-surface);
+  --content: var(--light-content);
+  --muted: var(--light-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-theme) {
+    --surface: var(--dark-surface);
+    --content: var(--dark-content);
+    --muted: var(--dark-muted);
+  }
 }
 
 .dark-theme {
-  --surface: #1e1e1e;
-  --content: #ffffff;
-  --muted: #9e9e9e;
+  --surface: var(--dark-surface);
+  --content: var(--dark-content);
+  --muted: var(--dark-muted);
 }
 
 html,
