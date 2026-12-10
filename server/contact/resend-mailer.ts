@@ -36,7 +36,7 @@ export const createResendMailer = ({ apiKey, recipient }: ResendMailerOptions): 
       ...formatContactEmail(message, new Date())
     })
     if (error) {
-      throw new Error(error.message)
+      throw new Error(`${error.name}: ${error.message}`)
     }
   }
 }

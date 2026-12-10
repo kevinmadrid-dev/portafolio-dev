@@ -64,8 +64,8 @@ export const createContactHandler =
 
     try {
       await sendMail({ name, email, message })
-    } catch {
-      console.error("contact_mail_failed")
+    } catch (error) {
+      console.error("contact_mail_failed", error instanceof Error ? error.message : error)
       return reply(502, "delivery_failed")
     }
     return reply(200, "sent")

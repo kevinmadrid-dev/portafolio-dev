@@ -111,7 +111,7 @@ describe("createContactHandler", () => {
     expect(sendMail).not.toHaveBeenCalled()
   })
 
-  it("reports a delivery failure without exposing details", async () => {
+  it("logs a delivery failure without exposing it to the visitor", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined)
     sendMail.mockRejectedValue(new Error("provider down: secret details"))
 
@@ -119,5 +119,9 @@ describe("createContactHandler", () => {
 
     expect(response.status).toBe(502)
     expect(await response.text()).not.toContain("secret")
+    expect(console.error).toHaveBeenCalledWith(
+      "contact_mail_failed",
+      "provider down: secret details"
+    )
   })
 })
