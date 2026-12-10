@@ -60,7 +60,7 @@ Portafolio web personal de Kevin Madrid, desarrollador fullstack. Es una página
 
 - Base de datos: ninguna.
 - Backend: una función sin servidor en TypeScript, `POST /api/contact`. Valida con Zod, verifica con Cloudflare Turnstile y envía el correo con Resend. Las claves van solo en secretos del servidor.
-- Frontend: Angular 22 sin zone.js, con señales, Tailwind CSS 4 y ngx-translate. Pruebas con Vitest y lint con angular-eslint. Diseñado y aún sin implementar: página ya armada al publicar (prerender) con @angular/ssr y Open Graph. El formulario envía a `/api/contact` con el widget de Turnstile.
+- Frontend: Angular 22 sin zone.js, con señales, Tailwind CSS 4 y ngx-translate. Pruebas con Vitest y lint con angular-eslint. Página ya armada al publicar (prerender estático) con @angular/ssr, hidratación sin la incremental y Open Graph con la dirección `https://portafolio-dev-delta.vercel.app`. El formulario envía a `/api/contact` con el widget de Turnstile.
 - Código: `api/contact.ts` (entrada de Vercel), `server/` (lógica y servidor local), `shared/` (contrato común) y `src/` (Angular).
 - Entorno local: `compose.yaml` con `install` (dependencias), `api` (servidor local en el puerto 3000) y `web` (Angular, reenvía `/api` a `api`). Node 26 en contenedor. Secretos locales en `.env`, copiado de `.env.example`.
 - Nube: Vercel publica la página y correrá la función de contacto. Su configuración actual no se toca.
