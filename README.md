@@ -17,7 +17,7 @@ La idea fue construir una plataforma profesional, moderna, accesible y responsiv
 - 🎨 Diseño minimalista y responsivo.
 - 🌗 Soporte para modo claro y oscuro.
 - 🌍 Multilenguaje dinámico, Español e Inglés.
-- 📬 Formulario de contacto funcional con EmailJS.
+- 📬 Formulario de contacto con verificación humana, enviado desde una función sin servidor.
 - ⚡ Animaciones suaves y navegación fluida.
 - 🔐 Accesibilidad.
 
@@ -25,42 +25,47 @@ La idea fue construir una plataforma profesional, moderna, accesible y responsiv
 
 ## 🛠️ Tecnologías y herramientas
 
-- [Angular v.19](https://v19.angular.dev/overview)
+- [Angular v.22](https://angular.dev/overview)
+- [Vitest](https://vitest.dev/) ⭢ pruebas unitarias
+- [angular-eslint](https://github.com/angular-eslint/angular-eslint) ⭢ calidad del código
+- [Docker](https://www.docker.com/) ⭢ entorno local en contenedores
 - [TailwindCSS v.4](https://tailwindcss.com/)
-- [EmailJS](https://www.emailjs.com/) ⭢ para el envío de correos
+- [Zod](https://zod.dev/) ⭢ validación de los mensajes en el servidor
+- [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) ⭢ verificación humana
+- [Resend](https://resend.com/) ⭢ envío de correos
 - [@ngx-translate/core](https://github.com/ngx-translate/core) ⭢ para la traducción de textos
 - [Figma](https://figma.com/) ⭢ diseño de interfaz
 - [Vercel](https://vercel.com/) ⭢ despliegue del proyecto
 
 ---
 
-## 🚀 Cómo instalar y ejecutar localmente
+## 🚀 Cómo ejecutar localmente
+
+Solo necesitas Docker. No se instala Node ni nada más en tu máquina.
 
 ⭣ 1. Clonar el repositorio
 
 ```console
 git clone https://github.com/kevinmadrid-dev/portafolio-dev.git
+cd portafolio-dev
 ```
 
-⭣ 2. Entra a la carpeta del repositorio
+⭣ 2. Levantar el sitio
 
 ```console
-cd portfolio
-```
-
-⭣ 3. Instalar dependencias
-
-```console
-npm install
-```
-
-⭣ 4. Ejecutar en entorno de desarrollo
-
-```console
-ng serve
+docker compose up
 ```
 
 - NOTA: El proyecto se abrirá en http://localhost:4200
+- Para recibir correos en local, copia `.env.example` a `.env` y completa `RESEND_API_KEY` y `CONTACT_EMAIL`. Sin ellos, el envío solo se registra en el log.
+
+⭣ 3. Pruebas, lint y build
+
+```console
+docker compose run --rm --no-deps web npm test
+docker compose run --rm --no-deps web npm run lint
+docker compose run --rm --no-deps web npm run build
+```
 
 ---
 
