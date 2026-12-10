@@ -53,11 +53,7 @@ La prueba se hizo con la llave de prueba de Turnstile y en contenedores. No qued
 
 ## Cómo se revisa tras publicar
 
-- En el navegador: herramientas de desarrollo (DevTools), pestaña Red, la primera petición muestra las cabeceras. La consola no debe mostrar bloqueos de la política.
+- En el navegador: herramientas de desarrollo (DevTools), pestaña Red, la primera petición muestra las cabeceras. La consola no debe mostrar bloqueos de la política. La excepción esperada es `vercel.live/.../feedback.js` en las vistas previas (preview): es la barra de comentarios de Vercel, que no existe en producción y se deja bloqueada.
 - Si se agrega un recurso de otro origen (una fuente, una imagen o un script externos), hay que sumarlo a la política en `vercel.json`. Si no, el navegador lo bloquea.
-
-## Pendiente
-
-- Revisar las cabeceras en el primer despliegue de vista previa (preview) de Vercel.
 
 [[00 Índice|Índice]]

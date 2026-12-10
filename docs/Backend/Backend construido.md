@@ -100,9 +100,4 @@ flowchart LR
 
 `npm test` y `npm run lint` ya incluyen ambos.
 
-## Pendiente
-
-- Cargar los tres secretos en Vercel.
-- Probar la función en un despliegue de vista previa (preview) antes de publicar en la dirección principal.
-
 [[00 Índice|Índice]]
