@@ -22,7 +22,7 @@ flowchart LR
 | Directiva de la política (directive) | Valor | Por qué |
 | --- | --- | --- |
 | `default-src` | El propio sitio | Todo lo no listado solo viene del sitio |
-| `script-src` | El propio sitio y Turnstile | Sin scripts en línea ni de terceros |
+| `script-src` | El propio sitio y Turnstile | Solo archivos: el bundle de Angular y `theme-init.js`. Sin scripts en línea ni de terceros |
 | `frame-src` | Turnstile | La verificación se muestra en un marco (iframe) |
 | `connect-src` | El propio sitio | Traducciones y función de contacto |
 | `style-src` | El propio sitio y estilos en línea | Angular inyecta los estilos de cada componente |
@@ -54,6 +54,7 @@ La prueba se hizo con la llave de prueba de Turnstile y en contenedores. No qued
 ## Cómo se revisa tras publicar
 
 - En el navegador: herramientas de desarrollo (DevTools), pestaña Red, la primera petición muestra las cabeceras. La consola no debe mostrar bloqueos de la política. La excepción esperada es `vercel.live/.../feedback.js` en las vistas previas (preview): es la barra de comentarios de Vercel, que no existe en producción y se deja bloqueada.
+- El widget de Turnstile solo funciona en los dominios (hostnames) registrados en Cloudflare: hoy, la dirección principal de Vercel y la vista previa de la rama de pruebas. En otra dirección muestra el error `110200`. Al sumar un dominio propio o una rama de pruebas nueva, hay que registrarlo ahí.
 - Si se agrega un recurso de otro origen (una fuente, una imagen o un script externos), hay que sumarlo a la política en `vercel.json`. Si no, el navegador lo bloquea.
 
 [[00 Índice|Índice]]

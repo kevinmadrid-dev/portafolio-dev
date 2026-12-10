@@ -19,13 +19,14 @@ La idea fue construir una plataforma profesional, moderna, accesible y responsiv
 - 🌍 Multilenguaje dinámico, Español e Inglés.
 - 📬 Formulario de contacto con verificación humana, enviado desde una función sin servidor.
 - ⚡ Animaciones suaves y navegación fluida.
+- 🔎 Página ya armada al publicar, con vista previa al compartir en redes (Open Graph).
 - 🔐 Accesibilidad.
 
 ---
 
 ## 🛠️ Tecnologías y herramientas
 
-- [Angular v.22](https://angular.dev/overview)
+- [Angular v.22](https://angular.dev/overview) con [@angular/ssr](https://angular.dev/guide/ssr) ⭢ página ya armada al publicar
 - [Vitest](https://vitest.dev/) ⭢ pruebas unitarias
 - [angular-eslint](https://github.com/angular-eslint/angular-eslint) ⭢ calidad del código
 - [Docker](https://www.docker.com/) ⭢ entorno local en contenedores

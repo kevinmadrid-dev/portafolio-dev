@@ -6,7 +6,7 @@ Lo que existe hoy en el repositorio para la interfaz (frontend). El diseño est�
 
 ## Qué se construyó
 
-- Actualización de Angular 20 a Angular 22, con TypeScript 6.
+- Actualización de Angular 20 a Angular 22 (22.3.3), con TypeScript 6.
 - Sin zone.js (zoneless) y con señales (signals) en todos los componentes.
 - Animaciones con CSS y la interfaz de animaciones del navegador (Web Animations); se retiró `@angular/animations`.
 - Pruebas con Vitest en lugar de Karma.
@@ -20,6 +20,11 @@ Lo que existe hoy en el repositorio para la interfaz (frontend). El diseño est�
 - La verificación sigue el idioma y el tema activos. Si no carga, el formulario lo avisa y ofrece las redes sociales.
 - Se retiró EmailJS.
 - Enlaces externos con `rel="noopener noreferrer"`.
+- Página ya armada al publicar (prerender) con `@angular/ssr` en modo estático: el build genera el HTML completo en español y Vercel lo sirve como archivo, sin servidor en cada visita.
+- Hidratación (hydration) sin la incremental: la incremental agrega scripts en línea que la política de contenido bloquearía.
+- Etiquetas para buscadores y redes (Open Graph): título, descripción e idioma traducidos; dirección canónica e imagen `og-image.jpg` de 600 × 600 y 38 KB, hecha a partir de la foto de perfil.
+- El tema no parpadea: la página armada sigue la preferencia del sistema con CSS, y un script mínimo del propio sitio (`theme-init.js`) aplica el tema elegido antes de dibujar. El ícono del tema se muestra con CSS.
+- Turnstile solo se carga en el navegador.
 - Dependencias sin vulnerabilidades conocidas al cierre de esta fase.
 
 ## Dónde vive
@@ -30,10 +35,36 @@ flowchart LR
   R --> D["data/<br/>nav-links, social-links, skills,<br/>projects, curriculum"]
   R --> S["services/<br/>language, theme, preference-storage, contact"]
   R --> H["shared/<br/>fade-on-change (directiva)"]
-  A["src/assets"] --> AD["i18n/es.json, i18n/en.json<br/>imágenes, íconos y CV"]
+  R --> I["i18n/<br/>textos incluidos en el build"]
+  R --> SV["app.config.server.ts, app.routes.server.ts<br/>armado de la página en el build"]
+  M["src/main.server.ts"] --> MD["Arranque para el build"]
+  A["src/assets"] --> AD["i18n/es.json, i18n/en.json<br/>imágenes, íconos y CV<br/>og-image.jpg, theme-init.js"]
   E["src/environments"] --> ED["Llave pública de Turnstile (site key)<br/>de producción y de prueba"]
   T["src/testing"] --> TD["Ayudas para pruebas"]
 ```
+
+## Cómo llega la página
+
+```mermaid
+sequenceDiagram
+  participant B as Build
+  participant H as index.html publicado
+  participant N as Navegador
+  actor V as Visitante
+  B->>B: Arma la página en español con los textos incluidos
+  B->>H: HTML completo con Open Graph, sin clase de tema
+  V->>N: Abre el portafolio
+  N->>H: Pide la página
+  N->>N: theme-init.js aplica el tema guardado, si hay
+  N->>N: Si no, el CSS sigue al sistema
+  N-->>V: Contenido visible al instante
+  N->>N: Angular retoma la página (hidratación)
+  opt Eligió inglés en una visita anterior
+    N-->>V: Cambia a inglés al terminar de cargar
+  end
+```
+
+Si un texto falta durante el build, el build falla: no se publica una página sin título ni descripción.
 
 ## Cómo funciona al cambiar de idioma
 
