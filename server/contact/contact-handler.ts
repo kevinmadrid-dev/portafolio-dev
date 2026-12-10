@@ -16,7 +16,12 @@ const reply = (status: number, code: string): Response =>
 
 const isSameOrigin = (request: Request): boolean => {
   const origin = request.headers.get("origin")
-  return origin !== null && origin === new URL(request.url).origin
+  const expected = new URL(request.url).origin
+  if (origin === expected) {
+    return true
+  }
+  console.warn("contact_origin_rejected", { origin, expected })
+  return false
 }
 
 const clientIp = (request: Request): string | undefined =>

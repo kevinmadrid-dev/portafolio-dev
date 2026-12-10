@@ -35,6 +35,7 @@ describe("createContactHandler", () => {
   beforeEach(() => {
     verifyHuman.mockReset().mockResolvedValue(true)
     sendMail.mockReset().mockResolvedValue()
+    vi.spyOn(console, "warn").mockImplementation(() => undefined)
   })
 
   it("verifies the visitor and delivers a valid message", async () => {
@@ -55,6 +56,10 @@ describe("createContactHandler", () => {
 
     expect(response.status).toBe(403)
     expect(sendMail).not.toHaveBeenCalled()
+    expect(console.warn).toHaveBeenCalledWith("contact_origin_rejected", {
+      origin: "https://evil.example",
+      expected: SITE
+    })
   })
 
   it("rejects requests without origin", async () => {

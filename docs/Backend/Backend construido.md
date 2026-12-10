@@ -14,6 +14,7 @@ Lo que existe hoy en el repositorio para el servidor (backend). El diseño está
 - Solo acepta envíos desde la misma dirección de la página (origen, origin).
 - Cuerpo máximo de 8 KB y respuestas sin caché (no-store).
 - Respuestas con un código corto en inglés; el texto que ve el visitante lo pone la interfaz en su idioma.
+- Deja en el registro (log) el motivo de cada rechazo de origen o de verificación, sin datos del visitante: `contact_origin_rejected`, `turnstile_rejected` con los códigos de Cloudflare y `turnstile_unreachable`.
 - Se retiró EmailJS del proyecto.
 
 ## Recorrido de un mensaje

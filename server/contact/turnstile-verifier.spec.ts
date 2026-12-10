@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { createTurnstileVerifier } from "./turnstile-verifier"
 
@@ -6,6 +6,11 @@ const respondWith = (body: unknown, status = 200) =>
   vi.fn<typeof fetch>().mockResolvedValue(Response.json(body, { status }))
 
 describe("createTurnstileVerifier", () => {
+  beforeEach(() => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined)
+    vi.spyOn(console, "error").mockImplementation(() => undefined)
+  })
+
   it("accepts a token that Cloudflare confirms", async () => {
     const fetcher = respondWith({ success: true })
     const verify = createTurnstileVerifier("secret", fetcher)
@@ -20,9 +25,15 @@ describe("createTurnstileVerifier", () => {
   })
 
   it("rejects a token that Cloudflare refuses", async () => {
-    const verify = createTurnstileVerifier("secret", respondWith({ success: false }))
+    const verify = createTurnstileVerifier(
+      "secret",
+      respondWith({ success: false, "error-codes": ["invalid-input-secret"] })
+    )
 
     expect(await verify("token", undefined)).toBe(false)
+    expect(console.warn).toHaveBeenCalledWith("turnstile_rejected", {
+      errorCodes: ["invalid-input-secret"]
+    })
   })
 
   it("rejects when Cloudflare answers with an error status", async () => {

@@ -4,6 +4,18 @@ const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverif
 
 interface SiteverifyResult {
   readonly success: boolean
+  readonly "error-codes"?: readonly string[]
+}
+
+const requestVerification = async (
+  fetcher: typeof fetch,
+  form: URLSearchParams
+): Promise<SiteverifyResult> => {
+  const response = await fetcher(SITEVERIFY_URL, { method: "POST", body: form })
+  if (!response.ok) {
+    throw new Error(`siteverify status ${response.status}`)
+  }
+  return (await response.json()) as SiteverifyResult
 }
 
 export const createTurnstileVerifier =
@@ -14,13 +26,13 @@ export const createTurnstileVerifier =
       form.set("remoteip", remoteIp)
     }
     try {
-      const response = await fetcher(SITEVERIFY_URL, { method: "POST", body: form })
-      if (!response.ok) {
-        return false
+      const result = await requestVerification(fetcher, form)
+      if (result.success !== true) {
+        console.warn("turnstile_rejected", { errorCodes: result["error-codes"] ?? [] })
       }
-      const result = (await response.json()) as SiteverifyResult
       return result.success === true
-    } catch {
+    } catch (error) {
+      console.error("turnstile_unreachable", error)
       return false
     }
   }
