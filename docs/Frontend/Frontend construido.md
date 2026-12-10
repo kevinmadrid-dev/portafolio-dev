@@ -71,7 +71,6 @@ Todo corre en contenedores descritos en `compose.yaml`. No se instala nada en la
 
 ## Pendiente
 
-- La llave pública real de Turnstile en `src/environments/environment.ts`.
 - Falta el CV en inglés y que el botón de descarga entregue el CV del idioma activo. Ver [[08 Decisiones|decisión 4]].
 
 [[00 Índice|Índice]]

@@ -1,3 +1,3 @@
 export const environment = {
-  turnstileSiteKey: "PENDING_TURNSTILE_SITE_KEY"
+  turnstileSiteKey: "0x4AAAAAAGolm3OnUyuHFjZn"
 }

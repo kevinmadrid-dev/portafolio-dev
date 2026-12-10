@@ -101,7 +101,6 @@ flowchart LR
 
 ## Pendiente
 
-- Poner la llave pública real de Turnstile en `src/environments/environment.ts`. Sin ella, el formulario de producción no puede enviar.
 - Cargar los tres secretos en Vercel.
 - Probar la función en un despliegue de vista previa (preview) antes de publicar en la dirección principal.
 
